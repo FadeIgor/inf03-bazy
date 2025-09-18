@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stacja paliw</title>
+    <link rel="stylesheet" href="styl2.css">
+</head>
+<body>
+    <header>
+        <h1>Całodobowa stacja paliw</h1>
+    </header>
+    
+    <nav>
+        <a href="stacja.html"><img src="pliki2/home.png" alt="stacja"></a>
+        <a href="obliczenia.html"><img src="pliki2/home.png" alt="obliczenia"></a>
+        <a href="kwerendy.txt">Pobierz dokumenty</a>
+    </nav>
+    
+    <main>
+        <h2>Orientacyjny koszt paliwa</h2>
+        
+        <label for="paliwo">Rodzaj paliwa (1-benzyna, 2-olej napędowy):</label><br>
+        <input type="number" id="paliwo" name="paliwo"><br>
+
+        <label for="ilosc">Ile litrów?</label><br>
+        <input type="number" id="ilosc" name="ilosc"><br>
+
+        <button>OBLICZ</button>
+
+        <div></div>
+    </main>
+
+    <aside>
+        <img src="pliki2/samochod.png" alt="samochód">
+    </aside>
+
+    <footer>
+        <p>Stronę opracował 11111111111111</p>
+    </footer>
+
+    <script>
+        const btn = document.querySelector('button');
+        btn.addEventListener('click', function(event){
+            let js_paliwo = document.getElementById('paliwo').value;
+            let js_ilosc = document.getElementById('ilosc').value;
+            let js_div = document.querySelector('div');
+            if(js_paliwo == 1) js_div.innerHTML = `koszt paliwa: ${js_ilosc*4} zł` ;
+            else if(js_paliwo == 2) js_div.innerHTML = `koszt paliwa: ${js_ilosc*3.5} zł` ;
+            else js_div.innerHTML = `koszt paliwa: 0 zł` ;
+        });
+    </script>
+
+</body>
+</html>
